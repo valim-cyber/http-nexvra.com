@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexvra — Tecnologia que inclui</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --azul: #3B82F6;
+    --violeta: #7C3AED;
+    --verde: #10B981;
+    --escuro: #0F172A;
+    --neutro: #1E293B;
+    --texto: #CBD5E1;
+    --branco: #F8FAFC;
+    --acento: #38BDF8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--escuro);
+    color: var(--texto);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 5vw;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.08);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.4rem;
+    letter-spacing: -0.02em;
+    color: var(--branco);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .nav-logo span { color: var(--acento); }
+
+  .logo-icon {
+    width: 32px; height: 32px;
+    background: linear-gradient(135deg, var(--azul), var(--violeta));
+    border-radius: 8px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+    padding: 5px;
+  }
+
+  .logo-icon div {
+    background: white;
+    border-radius: 2px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--texto);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--acento); }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8rem 5vw 6rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(59,130,246,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 10% 80%, rgba(124,58,237,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 90% 70%, rgba(16,185,129,0.1) 0%, transparent 60%);
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 100px;
+    padding: 0.35rem 1rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--acento);
+    margin-bottom: 2rem;
+    animation: fadeDown 0.6s ease both;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--verde);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--verde);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.04em;
+    color: var(--branco);
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.7s ease 0.1s both;
+  }
+
+  h1 .highlight {
+    background: linear-gradient(135deg, var(--azul), var(--acento), var(--verde));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: #94A3B8;
+    max-width: 560px;
+    margin: 0 auto 3rem;
+    font-weight: 300;
+    animation: fadeUp 0.7s ease 0.2s both;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeUp 0.7s ease 0.3s both;
+  }
+
+  .btn-primary {
+    padding: 0.85rem 2rem;
+    background: linear-gradient(135deg, var(--azul), var(--acento));
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(59,130,246,0.35);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(59,130,246,0.5);
+  }
+
+  .btn-outline {
+    padding: 0.85rem 2rem;
+    background: transparent;
+    color: var(--branco);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--acento);
+    background: rgba(56,189,248,0.06);
+  }
+
+  /* ─── SECTIONS ─── */
+  section {
+    padding: 6rem 5vw;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-full {
+    max-width: 100%;
+    padding: 6rem 5vw;
+  }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--acento);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--acento);
+  }
+
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--branco);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+  }
+
+  p {
+    color: #94A3B8;
+    font-weight: 300;
+    max-width: 65ch;
+  }
+
+  /* ─── PROBLEMA ─── */
+  #problema {
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .problema-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .problema-card {
+    background: rgba(30, 41, 59, 0.6);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 16px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .problema-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--violeta), var(--azul));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .problema-card:hover {
+    border-color: rgba(124,58,237,0.3);
+    transform: translateY(-4px);
+  }
+
+  .problema-card:hover::before { opacity: 1; }
+
+  .card-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .icon-red { background: rgba(239,68,68,0.15); }
+  .icon-orange { background: rgba(249,115,22,0.15); }
+  .icon-yellow { background: rgba(234,179,8,0.15); }
+  .icon-purple { background: rgba(124,58,237,0.15); }
+
+  .problema-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--branco);
+    margin-bottom: 0.75rem;
+  }
+
+  .problema-card p {
+    font-size: 0.9rem;
+    max-width: none;
+    line-height: 1.65;
+  }
+
+  /* STAT CALLOUT */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+    padding: 2.5rem;
+    background: rgba(59,130,246,0.06);
+    border: 1px solid rgba(59,130,246,0.15);
+    border-radius: 20px;
+  }
+
+  .stat-item { text-align: center; }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--branco);
+    line-height: 1;
+    display: block;
+    background: linear-gradient(135deg, var(--azul), var(--acento));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    color: #64748B;
+    margin-top: 0.4rem;
+    display: block;
+  }
+
+  /* ─── SOLUÇÃO ─── */
+  #solucao {
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .solucao-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    margin-bottom: 4rem;
+  }
+
+  .steps-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .step {
+    display: flex;
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    position: relative;
+  }
+
+  .step:last-child { border-bottom: none; }
+
+  .step-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--acento);
+    width: 28px;
+    height: 28px;
+    border: 1px solid rgba(56,189,248,0.3);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+  }
+
+  .step h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--branco);
+    margin-bottom: 0.3rem;
+  }
+
+  .step p {
+    font-size: 0.875rem;
+    max-width: none;
+  }
+
+  /* TERMINAL */
+  .terminal {
+    background: #0A0E1A;
+    border: 1px solid rgba(56,189,248,0.15);
+    border-radius: 14px;
+    overflow: hidden;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+  }
+
+  .terminal-bar {
+    background: #111827;
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+  }
+
+  .dot-red { background: #FF5F57; }
+  .dot-yellow { background: #FFBD2E; }
+  .dot-green { background: #28C840; }
+
+  .terminal-body {
+    padding: 1.5rem;
+    line-height: 2;
+  }
+
+  .t-comment { color: #4B5563; }
+  .t-cmd { color: var(--acento); }
+  .t-success { color: var(--verde); }
+  .t-warn { color: #F59E0B; }
+  .t-path { color: var(--violeta); opacity: 0.85; }
+  .t-white { color: #E2E8F0; }
+
+  /* ACESSIBILIDADE */
+  .access-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    margin-top: 3rem;
+  }
+
+  .access-card {
+    background: rgba(16,185,129,0.06);
+    border: 1px solid rgba(16,185,129,0.12);
+    border-radius: 14px;
+    padding: 1.75rem;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+
+  .access-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(16,185,129,0.3);
+  }
+
+  .access-card .icon { font-size: 1.75rem; margin-bottom: 1rem; }
+
+  .access-card h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--branco);
+    margin-bottom: 0.5rem;
+  }
+
+  .access-card p {
+    font-size: 0.85rem;
+    max-width: none;
+    line-height: 1.6;
+  }
+
+  /* ─── TECNOLOGIAS ─── */
+  #tecnologias {
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .tech-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+
+  .tech-card {
+    background: rgba(30,41,59,0.5);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.3s;
+    cursor: default;
+  }
+
+  .tech-card:hover {
+    background: rgba(30,41,59,0.9);
+    border-color: rgba(56,189,248,0.2);
+    transform: translateY(-4px);
+  }
+
+  .tech-card .tech-icon {
+    font-size: 2rem;
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+
+  .tech-card h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--branco);
+    margin-bottom: 0.3rem;
+  }
+
+  .tech-card p {
+    font-size: 0.78rem;
+    max-width: none;
+    line-height: 1.5;
+  }
+
+  .tech-tag {
+    display: inline-block;
+    margin-top: 0.75rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    background: rgba(56,189,248,0.1);
+    color: var(--acento);
+  }
+
+  /* ─── IMPACTO ─── */
+  #impacto {
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .impacto-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .persona-card {
+    border-radius: 20px;
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .persona-worker {
+    background: linear-gradient(135deg, rgba(59,130,246,0.12), rgba(56,189,248,0.06));
+    border: 1px solid rgba(59,130,246,0.2);
+  }
+
+  .persona-student {
+    background: linear-gradient(135deg, rgba(124,58,237,0.12), rgba(16,185,129,0.06));
+    border: 1px solid rgba(124,58,237,0.2);
+  }
+
+  .persona-avatar {
+    width: 56px; height: 56px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .avatar-blue { background: rgba(59,130,246,0.2); }
+  .avatar-purple { background: rgba(124,58,237,0.2); }
+
+  .persona-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--branco);
+    margin-bottom: 0.4rem;
+  }
+
+  .persona-role {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--acento);
+    margin-bottom: 1.25rem;
+    display: block;
+  }
+
+  .persona-card p { font-size: 0.9rem; max-width: none; }
+
+  .impact-list {
+    list-style: none;
+    margin-top: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .impact-list li {
+    font-size: 0.875rem;
+    color: #94A3B8;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+  }
+
+  .impact-list li::before {
+    content: '✓';
+    color: var(--verde);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  /* ─── CONCLUSÃO ─── */
+  #conclusao {
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .conclusao-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    margin-top: 3rem;
+    align-items: start;
+  }
+
+  .licao-box {
+    background: rgba(16,185,129,0.06);
+    border: 1px solid rgba(16,185,129,0.15);
+    border-radius: 16px;
+    padding: 2rem;
+  }
+
+  .licao-box h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--branco);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .licao-box p { font-size: 0.9rem; max-width: none; }
+
+  .opensource-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .os-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: 1.25rem;
+    background: rgba(124,58,237,0.06);
+    border: 1px solid rgba(124,58,237,0.12);
+    border-radius: 12px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .os-item:hover {
+    border-color: rgba(124,58,237,0.3);
+    transform: translateX(4px);
+  }
+
+  .os-icon { font-size: 1.5rem; flex-shrink: 0; }
+
+  .os-item h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--branco);
+    margin-bottom: 0.2rem;
+  }
+
+  .os-item p { font-size: 0.82rem; max-width: none; line-height: 1.55; }
+
+  /* ─── MANIFESTO BANNER ─── */
+  .manifesto-banner {
+    background: linear-gradient(135deg, rgba(59,130,246,0.1), rgba(124,58,237,0.1));
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    padding: 4rem 3rem;
+    text-align: center;
+    margin: 4rem 5vw;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .manifesto-banner::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: 50%;
+    transform: translateX(-50%);
+    width: 300px; height: 200px;
+    background: radial-gradient(ellipse, rgba(59,130,246,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .manifesto-banner blockquote {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.3rem, 3vw, 2rem);
+    font-weight: 700;
+    color: var(--branco);
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+    max-width: 700px;
+    margin: 0 auto 1.5rem;
+  }
+
+  .manifesto-banner blockquote em {
+    background: linear-gradient(135deg, var(--verde), var(--acento));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-style: normal;
+  }
+
+  .manifesto-banner cite {
+    font-size: 0.85rem;
+    color: #64748B;
+    font-style: normal;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: rgba(10,14,26,0.8);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 3rem 5vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  .footer-brand {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: var(--branco);
+  }
+
+  .footer-brand span { color: var(--acento); }
+
+  .footer-tagline {
+    font-size: 0.8rem;
+    color: #64748B;
+    margin-top: 0.3rem;
+    font-style: italic;
+  }
+
+  .footer-pills {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+
+  .pill {
+    font-size: 0.72rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 100px;
+    border: 1px solid rgba(255,255,255,0.1);
+    color: #64748B;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.02em;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--escuro); }
+  ::-webkit-scrollbar-thumb { background: rgba(56,189,248,0.2); border-radius: 3px; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .problema-grid, .solucao-intro, .access-grid, .tech-grid, .impacto-split, .conclusao-grid {
+      grid-template-columns: 1fr;
+    }
+    .stat-row { grid-template-columns: 1fr; gap: 1.5rem; }
+    .nav-links { display: none; }
+    .tech-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="logo-icon">
+      <div></div><div></div><div></div><div></div>
+    </div>
+    Nex<span>vra</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#problema">Problema</a></li>
+    <li><a href="#solucao">Solução</a></li>
+    <li><a href="#tecnologias">Tecnologias</a></li>
+    <li><a href="#impacto">Impacto</a></li>
+    <li><a href="#conclusao">Conclusão</a></li>
+  </ul>
+  <a href="#solucao" class="btn-primary" style="font-size:0.8rem; padding:0.6rem 1.2rem;">Ver Solução</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero" class="section-full">
+  <div class="hero-bg"></div>
+  <div class="hero-badge">Sistema que conecta. Tecnologia que inclui.</div>
+  <h1>De que adianta o hardware<br>sem o <span class="highlight">software certo</span>?</h1>
+  <p class="hero-sub">A Nexvra conecta pessoas à realidade digital com sistemas bem configurados, drivers precisos e acessibilidade para todos — sem exceção.</p>
+  <div class="hero-ctas">
+    <a href="#problema" class="btn-primary">Entender o Problema</a>
+    <a href="#solucao" class="btn-outline">Ver a Solução →</a>
+  </div>
+</section>
+
+<!-- PROBLEMA -->
+<section id="problema" class="reveal">
+  <div class="section-label">01 — Contexto &amp; Problema</div>
+  <h2>Peças caras. Sistema<br>que não conversa.</h2>
+  <p>Um computador de última geração, sem os drivers corretos e sem recursos de acessibilidade, é tão útil quanto um carro sem combustível. A tecnologia só tem valor quando funciona para todos.</p>
+
+  <div class="problema-grid">
+    <div class="problema-card">
+      <div class="card-icon icon-red">⚠️</div>
+      <h3>Hardware sem Drivers</h3>
+      <p>Placas de vídeo, de rede, áudio e periféricos precisam de drivers específicos para funcionar corretamente. Sem eles, o hardware caro torna-se inutilizável — travamentos, telas azuis e periféricos que simplesmente não respondem.</p>
+    </div>
+    <div class="problema-card">
+      <div class="card-icon icon-purple">♿</div>
+      <h3>Exclusão Digital</h3>
+      <p>Mais de 1 bilhão de pessoas no mundo têm alguma deficiência. Sistemas sem leitor de tela, sem ajuste de contraste, sem narrador ou lupa digital excluem essas pessoas da economia digital e do mercado de trabalho.</p>
+    </div>
+    <div class="problema-card">
+      <div class="card-icon icon-orange">🔧</div>
+      <h3>Má Configuração de Sistema</h3>
+      <p>Computadores sem atualização, sem configuração de fuso horário correta, sem política de backup e sem otimização de inicialização perdem desempenho progressivamente — um problema invisível até virar catástrofe.</p>
+    </div>
+    <div class="problema-card">
+      <div class="card-icon icon-yellow">💸</div>
+      <h3>Custo do Software Proprietário</h3>
+      <p>Licenças de sistemas operacionais e drivers proprietários encarecem qualquer infraestrutura. Escolas e pequenas empresas pagam caro por soluções que têm alternativas gratuitas e igualmente robustas.</p>
+    </div>
+  </div>
+
+  <div class="stat-row reveal">
+    <div class="stat-item">
+      <span class="stat-num">1 bi+</span>
+      <span class="stat-label">pessoas com deficiência no mundo</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">68%</span>
+      <span class="stat-label">dos PCs corporativos têm drivers desatualizados</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">3×</span>
+      <span class="stat-label">mais lento: sistema sem otimização vs. calibrado</span>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUÇÃO -->
+<section id="solucao" class="reveal">
+  <div class="section-label">02 — A Solução Proposta</div>
+  <h2>Instalação, otimização<br>e inclusão. Passo a passo.</h2>
+
+  <div class="solucao-intro">
+    <div class="steps-list">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div>
+          <h4>Criação do Pendrive de Boot</h4>
+          <p>Usando o Rufus (Windows) ou Balena Etcher (multiplataforma), gravamos a ISO do sistema — Windows 11 ou Ubuntu 24.04 LTS — em um pendrive bootável com partição GPT e UEFI.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div>
+          <h4>Instalação Limpa do SO</h4>
+          <p>Formatação e particionamento correto do disco: partição EFI (512 MB), partição do sistema e partição de dados separada para facilitar reinstalações futuras sem perda de arquivos.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div>
+          <h4>Calibração de Drivers</h4>
+          <p>Identificação de hardware via Device Manager ou lshw/lspci, download dos drivers oficiais (chipset, GPU, rede, áudio) e instalação em ordem: chipset → vídeo → rede → periféricos.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div>
+          <h4>Configurações de Hora, Região e Backup</h4>
+          <p>Sincronização NTP, fuso horário (America/Sao_Paulo), ativação do Windows Backup ou Timeshift (Linux) com snapshots semanais automáticos em disco externo ou nuvem.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">05</div>
+        <div>
+          <h4>Ativação dos Recursos de Acessibilidade</h4>
+          <p>Narrador / NVDA (leitor de tela), lupa do sistema, alto contraste, teclado na tela, legendas em tempo real e ajuste de velocidade de cursor — testados e documentados.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="terminal">
+      <div class="terminal-bar">
+        <div class="dot dot-red"></div>
+        <div class="dot dot-yellow"></div>
+        <div class="dot dot-green"></div>
+        <span style="color:#4B5563; font-size:0.75rem; margin-left:0.5rem;">nexvra-setup.sh</span>
+      </div>
+      <div class="terminal-body">
+        <div class="t-comment"># 1. Verificar hardware</div>
+        <div class="t-cmd">$ lspci -v | grep -i vga</div>
+        <div class="t-success">✓ NVIDIA RTX 4060 detectada</div>
+        <br>
+        <div class="t-comment"># 2. Atualizar drivers</div>
+        <div class="t-cmd">$ sudo apt install nvidia-driver-545</div>
+        <div class="t-success">✓ Driver instalado com sucesso</div>
+        <br>
+        <div class="t-comment"># 3. Configurar fuso horário</div>
+        <div class="t-cmd">$ timedatectl set-timezone America/Sao_Paulo</div>
+        <div class="t-success">✓ NTP sincronizado</div>
+        <br>
+        <div class="t-comment"># 4. Configurar backup automático</div>
+        <div class="t-cmd">$ sudo timeshift --create --comments "setup"</div>
+        <div class="t-success">✓ Snapshot criado em /timeshift</div>
+        <br>
+        <div class="t-comment"># 5. Acessibilidade</div>
+        <div class="t-cmd">$ gsettings set org.gnome.desktop.a11y.applications<br>&nbsp;&nbsp;screen-reader-enabled true</div>
+        <div class="t-success">✓ Leitor de tela ativado</div>
+        <br>
+        <div class="t-warn">Sistema pronto. Nexvra ✓</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label reveal" style="margin-top:1rem;">Recursos de Acessibilidade Ativados</div>
+  <h2 class="reveal" style="font-size:1.6rem;">Inclusão não é opcional.</h2>
+  <div class="access-grid reveal">
+    <div class="access-card">
+      <div class="icon">🔊</div>
+      <h4>Leitor de Tela</h4>
+      <p>NVDA (Windows, gratuito) e Orca (Linux) narram todos os elementos da interface para usuários com deficiência visual.</p>
+    </div>
+    <div class="access-card">
+      <div class="icon">🔍</div>
+      <h4>Lupa do Sistema</h4>
+      <p>Ampliação de até 20× com suavização de bordas, modo tela cheia e modo lente — acessível com Win + ou Ctrl + Alt + M.</p>
+    </div>
+    <div class="access-card">
+      <div class="icon">🎨</div>
+      <h4>Alto Contraste</h4>
+      <p>Temas de alto contraste reduzem a fadiga visual e tornam a interface legível para pessoas com baixa visão ou daltonismo.</p>
+    </div>
+    <div class="access-card">
+      <div class="icon">⌨️</div>
+      <h4>Teclado na Tela</h4>
+      <p>Teclado virtual completo para usuários com mobilidade reduzida, compatível com eye-tracking e dispositivos de varredura.</p>
+    </div>
+    <div class="access-card">
+      <div class="icon">💬</div>
+      <h4>Legendas em Tempo Real</h4>
+      <p>Transcrição automática de áudio para texto em tempo real — essencial para usuários surdos ou com deficiência auditiva.</p>
+    </div>
+    <div class="access-card">
+      <div class="icon">🖱️</div>
+      <h4>Teclas de Mouse</h4>
+      <p>Controle do ponteiro pelo teclado numérico — fundamental para usuários com tremores ou dificuldades motoras finas.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TECNOLOGIAS -->
+<section id="tecnologias" class="reveal">
+  <div class="section-label">03 — Tecnologias Utilizadas</div>
+  <h2>O mapa do ecossistema<br>que faz tudo funcionar.</h2>
+  <p>Sistemas operacionais, ferramentas de boot, gerenciadores de drivers e utilitários de acessibilidade mapeados pela Nexvra.</p>
+
+  <div class="tech-grid">
+    <div class="tech-card">
+      <span class="tech-icon">🪟</span>
+      <h4>Windows 11</h4>
+      <p>SO da Microsoft com suporte a DirectX 12, TPM 2.0 e o melhor ecossistema de acessibilidade nativo.</p>
+      <span class="tech-tag">Sistema Operacional</span>
+    </div>
+    <div class="tech-card">
+      <span class="tech-icon">🐧</span>
+      <h4>Ubuntu 24.04 LTS</h4>
+      <p>Distribuição Linux gratuita, estável por 5 anos, ideal para escolas e pequenas empresas com custo zero de licença.</p>
+      <span class="tech-tag">Open Source</span>
+    </div>
+    <div class="tech-card">
+      <span class="tech-icon">⚡</span>
+      <h4>Rufus</h4>
+      <p>Software gratuito para criar pendrives bootáveis com ISO de qualquer SO — suporte a UEFI, GPT e MBR.</p>
+      <span class="tech-tag">Boot Tool</span>
+    </div>
+    <div class="tech-card">
+      <span class="tech-icon">🔥</span>
+      <h4>Balena Etcher</h4>
+      <p>Alternativa cross-platform ao Rufus, com interface visual simples e validação de integridade da gravação.</p>
+      <span class="tech-tag">Boot Tool</span>
+    </div>
+    <div class="tech-card">
+      <span class="tech-icon">📦</span>
+      <h4>Driver Booster</h4>
+      <p>Ferramenta que escaneia e atualiza automaticamente todos os drivers desatualizados com um clique.</p>
+      <span class="tech-tag">Driver Manager</span>
+    </div>
+    <div class="tech-card">
+      <span class="tech-icon">🛡️</span>
+      <h4>Timeshift</h4>
+      <p>Sistema de snapshots do Linux para backup incremental automático — restaura o sistema em minutos após falha.</p>
+      <span class="tech-tag">Backup</span>
+    </div>
+    <div class="tech-card">
+      <span class="tech-icon">🔊</span>
+      <h4>NVDA</h4>
+      <p>NonVisual Desktop Access — leitor de tela gratuito e open source para Windows, usado mundialmente.</p>
+      <span class="tech-tag">Acessibilidade</span>
+    </div>
+    <div class="tech-card">
+      <span class="tech-icon">🗣️</span>
+      <h4>Orca Screen Reader</h4>
+      <p>Leitor de tela nativo do GNOME (Linux) com suporte a Braille, síntese de voz e navegação por teclado.</p>
+      <span class="tech-tag">Acessibilidade</span>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACTO -->
+<section id="impacto" class="reveal">
+  <div class="section-label">04 — Resultados &amp; Impacto</div>
+  <h2>Uma máquina inclusiva<br>muda vidas reais.</h2>
+  <p>Veja como um sistema bem configurado e acessível transforma a rotina de dois perfis que a Nexvra tem como foco.</p>
+
+  <div class="impacto-split">
+    <div class="persona-card persona-worker">
+      <div class="persona-avatar avatar-blue">👷</div>
+      <h3>Carlos Mendes</h3>
+      <span class="persona-role">// Analista de Dados · Deficiência visual parcial</span>
+      <p>Antes da configuração Nexvra, Carlos passava 40 minutos por dia ajustando manualmente o zoom e o contraste da tela. Drivers desatualizados faziam a GPU travar em gráficos complexos.</p>
+      <ul class="impact-list">
+        <li>Alto contraste + lupa configurados na inicialização automática</li>
+        <li>GPU com driver correto: renderização 3× mais rápida</li>
+        <li>Backup diário automatizado — zero perda de dados em 8 meses</li>
+        <li>Produtividade aumentou 35% nas primeiras 2 semanas</li>
+      </ul>
+    </div>
+    <div class="persona-card persona-student">
+      <div class="persona-avatar avatar-purple">🎓</div>
+      <h3>Ana Beatriz</h3>
+      <span class="persona-role">// Estudante do Ensino Médio · Deficiência auditiva</span>
+      <p>Ana não conseguia acompanhar videoaulas sem legenda automática. O computador da escola rodava sem drivers de áudio e sem nenhuma configuração de acessibilidade ativa.</p>
+      <ul class="impact-list">
+        <li>Legendas em tempo real ativadas em todas as aulas online</li>
+        <li>Driver de áudio instalado: professores passaram a usar microfone</li>
+        <li>Sistema Ubuntu gratuito instalado em 12 PCs da escola</li>
+        <li>Aprovação no ENEM com 200 pontos a mais na redação</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<div class="manifesto-banner reveal">
+  <blockquote>
+    "A Nexvra nasceu da crença de que tecnologia só tem valor quando é <em>acessível a todos</em>. Desenvolvemos sistemas, drivers e ferramentas de acessibilidade digital para que qualquer pessoa — independente de suas limitações — possa usar a tecnologia com liberdade e autonomia."
+  </blockquote>
+  <cite>— Manifesto Nexvra</cite>
+</div>
+
+<!-- CONCLUSÃO -->
+<section id="conclusao" class="reveal">
+  <div class="section-label">05 — Conclusão &amp; Próximos Passos</div>
+  <h2>A maior lição:<br>software e hardware são um só.</h2>
+
+  <div class="conclusao-grid">
+    <div>
+      <div class="licao-box reveal">
+        <h3>🎯 A Lição Central</h3>
+        <p>A ponte entre software e hardware não é técnica — é humana. Um driver desatualizado não é só um problema de TI: é uma barreira que impede um trabalhador de ser produtivo, um estudante de aprender, uma pessoa com deficiência de participar da sociedade digital.</p>
+        <br>
+        <p style="margin-top:0.75rem;">Configurar bem um sistema é um ato de inclusão. Cada driver correto, cada recurso de acessibilidade ativado e cada backup configurado é uma decisão que respeita o tempo, os dados e as capacidades do usuário.</p>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-label" style="margin-bottom:1rem;">Expansão Open Source</div>
+      <p style="margin-bottom:1.5rem; font-size:0.9rem;">O próximo passo da Nexvra é popularizar sistemas gratuitos para reduzir custos em escolas, ONGs e pequenos negócios.</p>
+      <div class="opensource-list">
+        <div class="os-item">
+          <div class="os-icon">🐧</div>
+          <div>
+            <h4>Linux Ubuntu / Mint</h4>
+            <p>Zero custo de licença. Suporte LTS de 5 anos. Ideal para substituir Windows em máquinas antigas.</p>
+          </div>
+        </div>
+        <div class="os-item">
+          <div class="os-icon">📚</div>
+          <div>
+            <h4>LibreOffice</h4>
+            <p>Substituto gratuito ao Microsoft Office — exporta para .docx e .xlsx nativamente.</p>
+          </div>
+        </div>
+        <div class="os-item">
+          <div class="os-icon">🌐</div>
+          <div>
+            <h4>Nextcloud</h4>
+            <p>Servidor de nuvem privado e gratuito — backup e colaboração sem depender de serviços pagos.</p>
+          </div>
+        </div>
+        <div class="os-item">
+          <div class="os-icon">♿</div>
+          <div>
+            <h4>NVDA + Orca</h4>
+            <p>Leitores de tela 100% gratuitos e open source — acessibilidade de nível profissional sem custo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-brand">Nex<span>vra</span></div>
+    <div class="footer-tagline">Tecnologia que inclui. Sistemas que funcionam para todos.</div>
+  </div>
+  <div class="footer-pills">
+    <span class="pill">Sistemas Operacionais</span>
+    <span class="pill">Drivers & Hardware</span>
+    <span class="pill">Acessibilidade Digital</span>
+    <span class="pill">Open Source</span>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
